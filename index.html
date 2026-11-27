@@ -81,15 +81,17 @@
     <h1>Тебе тяжело? Расскажи — мы поможем</h1>
 
 
-<div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-  <h3 style="color: #2c3e50; margin-top: 0;">Расскажи о ситуации</h3>
-  <p style="color: #666; margin-bottom: 20px; font-size: 0.95rem;">Это анонимно. Мы не спрашиваем имя. Ты можешь не указывать класс.</p>
+<div class="highlight" style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+  <h3 style="color: #2c3e50; margin-top: 0; text-align: center;">Расскажи о ситуации</h3>
+  <p style="color: #666; margin-bottom: 20px; text-align: center; font-size: 0.95rem;">
+    Это анонимно. Мы не спрашиваем имя. Ты можешь не указывать класс.
+  </p>
 
   <form action="https://api.formtomail.ru/send" method="POST">
    
-    <input type="hidden" name="api_key" value=" ywWJGWIfsOfNLGiW">
+    <input type="hidden" name="api_key" value="ywWJGWIfsOfNLGiW">
 
-    <!-- Скрытое поле для защиты от ботов -->
+    
     <input type="text" name="website" style="display: none;" />
 
     <textarea 
@@ -97,19 +99,33 @@
       placeholder="Что происходит? Расскажи всё, что считаешь важным..." 
       rows="5" 
       required 
-      style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px; font-family: inherit;"
+      style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px; font-family: inherit; resize: vertical;"
     ></textarea>
 
-    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; color: #555;">
-      <input type="checkbox" name="want_personal_talk" value="yes" style="cursor: pointer;">
+    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; color: #555; margin-bottom: 20px;">
+      <input type="checkbox" name="want_personal_talk" value="yes" style="cursor: pointer; accent-color: #3498db;">
       Я боюсь общих мер в классе. Хочу, чтобы куратор связался со мной лично (без публичных обсуждений).
     </label>
 
-    <button type="submit" style="background: #3498db; color: white; border: none; padding: 14px 28px; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; margin-top: 20px;">
+   
+    <div style="margin-bottom: 15px;">
+      <label style="display: block; color: #666; font-size: 0.9rem; margin-bottom: 5px;">
+        Если хочешь, оставь номер телефона, чтобы куратор мог позвонить (необязательно)
+      </label>
+      <input 
+        type="tel" 
+        name="phone" 
+        placeholder="+7 (___) ___-__-__" 
+        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;"
+      >
+    </div>
+
+    <button type="submit" style="background: #3498db; color: white; border: none; padding: 14px 28px; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; transition: background 0.3s;">
       Отправить анонимно
     </button>
   </form>
 </div>
+
 
 
 
