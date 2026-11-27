@@ -77,54 +77,115 @@
   </style>
 </head>
 <body>
-  <div class="container">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Тест FormToMail</title>
+    <style>
+        body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 20px; }
+        .highlight { max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); border: 1px solid #eee; }
+        textarea, button { width: 100%; padding: 12px; margin-bottom: 15px; box-sizing: border-box; }
+        button { background-color: #3498db; color: white; border: none; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #2980b9; }
+        .status { margin-top: 20px; padding: 10px; border-radius: 5px; display: none; }
+        .success { background-color: #d4edda; color: #155724; }
+        .error { background-color: #f8d7da; color: #721c24; }
+    </style>
+</head>
+<body>
+
+<div class="container">
     <h1>Тебе тяжело? Расскажи — мы поможем</h1>
 
+    <div class="highlight">
+        <h3 style="color: #2c3e50; margin-top: 0; text-align: center;">Расскажи о ситуации</h3>
+        <p style="color: #666; margin-bottom: 20px; text-align: center; font-size: 0.95rem;">
+            Это анонимно. Мы не спрашиваем имя. Ты можешь не указывать класс.
+        </p>
 
-<div class="highlight" style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
-  <h3 style="color: #2c3e50; margin-top: 0; text-align: center;">Расскажи о ситуации</h3>
-  <p style="color: #666; margin-bottom: 20px; text-align: center; font-size: 0.95rem;">
-    Это анонимно. Мы не спрашиваем имя. Ты можешь не указывать класс.
-  </p>
+        <!-- Форма БЕЗ action и method. Отправкой займется JS -->
+        <form id="support-form">
+            <!-- Поле-ловушка для ботов (скрытое) -->
+            <input type="text" name="website" style="display: none;" />
 
-  <form action="https://api.formtomail.ru/send" method="POST">
-   
-    <input type="hidden" name="api_key" value="ywWJGWIfsOfNLGiW">
+            <textarea 
+                name="message" 
+                placeholder="Что происходит? Расскажи всё, что считаешь важным…" 
+                rows="5" 
+                required 
+                style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px;">
+            </textarea>
 
-    
-    <input type="text" name="website" style="display: none;" />
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; color: #555; margin-bottom: 20px;">
+                <input type="checkbox" name="want_personal_talk" value="yes" style="cursor: pointer; accent-color: #3498db;">
+                Я боюсь общих мер в классе. Хочу, чтобы куратор связался со мной лично.
+            </label>
 
-    <textarea 
-      name="message" 
-      placeholder="Что происходит? Расскажи всё, что считаешь важным..." 
-      rows="5" 
-      required 
-      style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px; font-family: inherit; resize: vertical;"
-    ></textarea>
+            <button type="submit">Отправить анонимно</button>
+        </form>
 
-    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; color: #555; margin-bottom: 20px;">
-      <input type="checkbox" name="want_personal_talk" value="yes" style="cursor: pointer; accent-color: #3498db;">
-      Я боюсь общих мер в классе. Хочу, чтобы куратор связался со мной лично (без публичных обсуждений).
-    </label>
-
-   
-    <div style="margin-bottom: 15px;">
-      <label style="display: block; color: #666; font-size: 0.9rem; margin-bottom: 5px;">
-        Если хочешь, оставь номер телефона, чтобы куратор мог позвонить (необязательно)
-      </label>
-      <input 
-        type="tel" 
-        name="phone" 
-        placeholder="+7 (___) ___-__-__" 
-        style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box;"
-      >
+        <div id="status-message" class="status"></div>
     </div>
-
-    <button type="submit" style="background: #3498db; color: white; border: none; padding: 14px 28px; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; transition: background 0.3s;">
-      Отправить анонимно
-    </button>
-  </form>
 </div>
+
+<script>
+    
+    const API_KEY = 'ywWJGWIfsOfNLGiW'; 
+    const API_URL = 'https://api.formtomail.ru/send';
+
+    const form = document.getElementById('support-form');
+    const statusDiv = document.getElementById('status-message');
+
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+      
+        const formData = new FormData(form);
+        const message = formData.get('message');
+        const wantTalk = formData.get('want_personal_talk') === 'yes' ? 'Да, хочу личной связи' : 'Нет, достаточно общих мер';
+
+        const payload = {
+            title: 'Новая заявка поддержки (Буллинг)',
+            body: {
+                'Описание ситуации': message,
+                'Желание личной связи': wantTalk
+            }
+        };
+
+        try {
+            const response = await fetch(API_URL, {
+                method: 'POST',
+                headers: {
+                    'Authorization': `Bearer \${API_KEY}`,
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            });
+
+            const result = await response.json();
+
+         
+            statusDiv.className = 'status';
+            if (response.ok) {
+                statusDiv.textContent = '✅ Заявка успешно отправлена куратору!';
+                statusDiv.classList.add('success');
+                form.reset();
+            } else {
+                statusDiv.textContent = `❌ Ошибка: \${result.message || 'Неизвестная ошибка'}`;
+                statusDiv.classList.add('error');
+            }
+        } catch (error) {
+            statusDiv.className = 'status error';
+            statusDiv.textContent = '❌ Произошла ошибка сети. Проверь консоль (F12).';
+            console.error(error);
+        }
+    });
+</script>
+
+</body>
+</html>
+
 
 
 
