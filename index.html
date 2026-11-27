@@ -80,10 +80,38 @@
   <div class="container">
     <h1>Тебе тяжело? Расскажи — мы поможем</h1>
 
-    <div class="highlight">
-      <p>Это анонимно. Мы не спрашиваем твоё имя, телефон или класс. Твоя жалоба попадёт только к психологу и соцпедагогу.</p>
-      <a href="#form" class="btn">Рассказать о ситуации</a>
-    </div>
+
+<div style="max-width: 600px; margin: 40px auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+  <h3 style="color: #2c3e50; margin-top: 0;">Расскажи о ситуации</h3>
+  <p style="color: #666; margin-bottom: 20px; font-size: 0.95rem;">Это анонимно. Мы не спрашиваем имя. Ты можешь не указывать класс.</p>
+
+  <form action="https://api.formtomail.ru/send" method="POST">
+    ywWJGWIfsOfNLGiW
+    <input type="hidden" name="api_key" value="ВАШ_API_КЛЮЧ">
+
+    <!-- Скрытое поле для защиты от ботов -->
+    <input type="text" name="website" style="display: none;" />
+
+    <textarea 
+      name="message" 
+      placeholder="Что происходит? Расскажи всё, что считаешь важным..." 
+      rows="5" 
+      required 
+      style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 6px; box-sizing: border-box; margin-bottom: 15px; font-family: inherit;"
+    ></textarea>
+
+    <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; font-size: 0.9rem; color: #555;">
+      <input type="checkbox" name="want_personal_talk" value="yes" style="cursor: pointer;">
+      Я боюсь общих мер в классе. Хочу, чтобы куратор связался со мной лично (без публичных обсуждений).
+    </label>
+
+    <button type="submit" style="background: #3498db; color: white; border: none; padding: 14px 28px; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 600; width: 100%; margin-top: 20px;">
+      Отправить анонимно
+    </button>
+  </form>
+</div>
+
+
 
     <section id="how-it-works">
       <h2>Как мы защищаем твою анонимность</h2>
